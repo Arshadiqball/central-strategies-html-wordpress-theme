@@ -57,7 +57,7 @@ if (
             update_post_meta($app_id, '_cs_job_title', $job_title);
             update_post_meta($app_id, '_cs_status', 'new');
 
-            $cs_to      = 'arshadiqbal.d@gmail.com';
+            $cs_to      = 'nschellman@centralstrategies.com';
             $cs_subject = sprintf(__('[Central Strategies] Career application: %s — %s', 'central-strategies'), $job_title, $cs_ca_values['name']);
             $cs_body    = sprintf(
                 "Job: %s\nApplicant: %s\nEmail: %s\nPhone: %s\nURL: %s\n\nCover letter:\n%s\n\nView in admin: %s",

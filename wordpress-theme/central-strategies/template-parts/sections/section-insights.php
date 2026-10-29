@@ -89,10 +89,10 @@
                   ),
                   array(
                       'grad'  => 'from-slate-100 via-slate-50 to-white', 'icon' => 'text-slate-200',
-                      'cat'   => 'AI / ML', 'cat_class' => 'text-slate-700 bg-slate-100',
+                      'cat'   => 'SI / ML', 'cat_class' => 'text-slate-700 bg-slate-100',
                       'date'  => 'Feb 14, 2026',
-                      'title' => 'Responsible AI in Government: Balancing Innovation with Accountability',
-                      'desc'  => 'How agencies can adopt AI and machine learning while maintaining ethical standards, transparency, and mission-aligned governance.',
+                      'title' => 'Responsible SI in Government: Balancing Innovation with Accountability',
+                      'desc'  => 'How agencies can adopt super intelligence and machine learning while maintaining ethical standards, transparency, and mission-aligned governance.',
                   ),
               );
               foreach ($cs_fallback as $cs_fb) :

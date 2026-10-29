@@ -55,7 +55,7 @@
               <?php echo esc_html(get_theme_mod('cs_about_para1', 'Central Strategies was founded by Nicolas Schellman, a retired United States Coast Guard Officer. After 20 years of honorable service, Nick wanted to continue to protect our nation and its people. With an emphasis on hiring and developing top talents, Central Strategies is committed to deliver superior services and results to the public sector and the private sector.')); ?>
             </p>
             <p class="mt-4 text-slate-500 leading-relaxed">
-              <?php echo esc_html(get_theme_mod('cs_about_para2', 'Our team of cleared professionals brings deep domain expertise in cybersecurity, cloud computing, artificial intelligence, and enterprise IT management. We take a mission-first approach to every engagement, delivering measurable results that make a difference.')); ?>
+              <?php echo esc_html(get_theme_mod('cs_about_para2', 'Our team of cleared professionals brings deep domain expertise in cybersecurity, cloud computing, super intelligence, and enterprise IT management. We take a mission-first approach to every engagement, delivering measurable results that make a difference.')); ?>
             </p>
             <p class="mt-6">
               <?php

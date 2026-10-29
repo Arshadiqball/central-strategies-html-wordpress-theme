@@ -69,7 +69,7 @@ get_header();
         $cs_capability_labels = array(
             'Cybersecurity',
             'Enterprise IT Management and Innovation',
-            'AI/ML',
+            'SI/ML',
             'Data Analytics & Business Intelligence',
             'Technological Automation',
             'System Engineering',
@@ -96,10 +96,10 @@ get_header();
         $cs_solution_details = array(
             array(
                 'title' => 'Information Technology',
-                'desc'  => 'Our capabilities focus on delivering secure, automated, and innovative IT solutions. We safeguard digital assets, optimize workflows through intelligent automation, and leverage scalable cloud technologies for operational efficiency. By integrating advanced analytics, AI-driven insights, and automation, we enable data-driven decision-making that enhances performance and adaptability.',
+                'desc'  => 'Our capabilities focus on delivering secure, automated, and innovative IT solutions. We safeguard digital assets, optimize workflows through intelligent automation, and leverage scalable cloud technologies for operational efficiency. By integrating advanced analytics, SI-driven insights, and automation, we enable data-driven decision-making that enhances performance and adaptability.',
                 'image' => 'https://img1.wsimg.com/isteam/ip/b035d520-8899-4fd2-a537-05db45ef218c/blob-f1b08dc.png/:/cr=t:5.53%25,l:0%25,w:100%25,h:88.94%25/rs=w:600,h:300,cg:true',
                 'alt'   => 'Information Technology',
-                'items' => array('Cybersecurity', 'Technological Automation', 'Cloud Computing', 'Data Analytics', 'AI/ML Integration', 'Business Intelligence', 'Digital Transformation', 'Analytics Strategies', 'Enterprise Service Management', 'Enterprise Modernization', 'Health IT', 'IT Service Management', 'DevOpsSec'),
+                'items' => array('Cybersecurity', 'Technological Automation', 'Cloud Computing', 'Data Analytics', 'SI/ML Integration', 'Business Intelligence', 'Digital Transformation', 'Analytics Strategies', 'Enterprise Service Management', 'Enterprise Modernization', 'Health IT', 'IT Service Management', 'DevOpsSec'),
             ),
             array(
                 'title' => 'Engineering',
