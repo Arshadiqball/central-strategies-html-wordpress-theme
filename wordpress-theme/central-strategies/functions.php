@@ -402,6 +402,119 @@ function cs_remove_footer_company_profile() {
 add_action('init', 'cs_remove_footer_company_profile', 21);
 
 /**
+ * Create the Partnerships page and add it to the footer Company menu
+ * between About and Careers.
+ */
+function cs_setup_partnerships() {
+    $page_ready = get_option('cs_partnerships_page_v1') === '1';
+    $menu_ready = get_option('cs_partnerships_footer_menu_v1') === '1';
+    if ($page_ready && $menu_ready) {
+        return;
+    }
+
+    $page = get_page_by_path('partnerships');
+    if (!$page) {
+        $new_id = wp_insert_post(array(
+            'post_title'   => 'Partnerships',
+            'post_name'    => 'partnerships',
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'post_content' => '',
+        ));
+        if (!$new_id || is_wp_error($new_id)) {
+            return;
+        }
+        update_post_meta($new_id, '_wp_page_template', 'page-partnerships.php');
+        $page = get_post($new_id);
+    } elseif (get_post_meta($page->ID, '_wp_page_template', true) !== 'page-partnerships.php') {
+        update_post_meta($page->ID, '_wp_page_template', 'page-partnerships.php');
+    }
+
+    if (!$page_ready) {
+        update_option('cs_partnerships_page_v1', '1');
+    }
+
+    if ($menu_ready) {
+        return;
+    }
+
+    $locations = get_nav_menu_locations();
+    if (empty($locations['footer_company'])) {
+        return;
+    }
+
+    $menu_id = (int) $locations['footer_company'];
+    $items   = wp_get_nav_menu_items($menu_id);
+    if (!$items) {
+        $items = array();
+    }
+
+    foreach ($items as $item) {
+        $title = strtolower(trim($item->title));
+        $path  = strtolower((string) wp_parse_url($item->url, PHP_URL_PATH));
+        if (strpos($title, 'partnership') !== false || strpos($path, '/partnerships') !== false) {
+            update_option('cs_partnerships_footer_menu_v1', '1');
+            return;
+        }
+    }
+
+    $insert_at = null;
+    foreach ($items as $item) {
+        if ((int) $item->menu_item_parent !== 0) {
+            continue;
+        }
+        $title = strtolower(trim($item->title));
+        if (strpos($title, 'about') !== false) {
+            $insert_at = (int) $item->menu_order + 1;
+        }
+    }
+    if ($insert_at === null) {
+        foreach ($items as $item) {
+            if ((int) $item->menu_item_parent !== 0) {
+                continue;
+            }
+            $title = strtolower(trim($item->title));
+            if (strpos($title, 'career') !== false) {
+                $insert_at = (int) $item->menu_order;
+                break;
+            }
+        }
+    }
+    if ($insert_at === null) {
+        $insert_at = count($items) + 1;
+    }
+
+    foreach ($items as $item) {
+        if ((int) $item->menu_order < $insert_at) {
+            continue;
+        }
+        wp_update_nav_menu_item($menu_id, $item->ID, array(
+            'menu-item-title'     => $item->title,
+            'menu-item-url'       => $item->url,
+            'menu-item-status'    => 'publish',
+            'menu-item-type'      => $item->type,
+            'menu-item-object'    => $item->object,
+            'menu-item-object-id' => (int) $item->object_id,
+            'menu-item-parent-id' => (int) $item->menu_item_parent,
+            'menu-item-position'  => (int) $item->menu_order + 1,
+        ));
+    }
+
+    wp_update_nav_menu_item($menu_id, 0, array(
+        'menu-item-title'     => __('Partnerships', 'central-strategies'),
+        'menu-item-object'    => 'page',
+        'menu-item-object-id' => (int) $page->ID,
+        'menu-item-type'      => 'post_type',
+        'menu-item-status'    => 'publish',
+        'menu-item-parent-id' => 0,
+        'menu-item-position'  => $insert_at,
+    ));
+
+    update_option('cs_partnerships_footer_menu_v1', '1');
+}
+add_action('init', 'cs_setup_partnerships', 25);
+
+/**
  * Update hero sub-headline when it still uses the previous default copy.
  */
 function cs_maybe_update_hero_subheading() {
@@ -489,10 +602,11 @@ add_action('init', 'cs_maybe_restore_footer_linkedin_url', 22);
    ────────────────────────────────────────────────────── */
 function cs_footer_company_fallback() {
     $links = array(
-        ''         => __('Home', 'central-strategies'),
-        'services' => __('Solutions', 'central-strategies'),
-        'about'    => __('About', 'central-strategies'),
-        'careers'  => __('Careers', 'central-strategies'),
+        ''              => __('Home', 'central-strategies'),
+        'services'      => __('Solutions', 'central-strategies'),
+        'about'         => __('About', 'central-strategies'),
+        'partnerships'  => __('Partnerships', 'central-strategies'),
+        'careers'       => __('Careers', 'central-strategies'),
     );
     echo '<ul class="space-y-3">';
     foreach ($links as $slug => $label) {
@@ -588,6 +702,11 @@ function cs_setup_default_pages() {
             'title'    => 'Careers',
             'slug'     => 'careers',
             'template' => 'page-careers.php',
+        ),
+        array(
+            'title'    => 'Partnerships',
+            'slug'     => 'partnerships',
+            'template' => 'page-partnerships.php',
         ),
     );
 

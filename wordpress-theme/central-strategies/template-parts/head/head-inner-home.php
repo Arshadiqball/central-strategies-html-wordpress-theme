@@ -187,14 +187,14 @@
     @media (min-width: 1024px) {
       .cs-partner-seals {
         width: 100%;
-        max-width: 80rem;
+        max-width: none;
         margin-inline: auto;
         justify-content: center;
         animation: none;
-        padding-inline: 2rem;
+        padding-inline: 1.5rem;
       }
       .cs-partner-seals__group {
-        gap: 4.5rem;
+        gap: 1.25rem;
         padding-inline: 0;
       }
       .cs-partner-seals__group[aria-hidden="true"] {
@@ -243,7 +243,16 @@
     }
     @media (min-width: 1024px) {
       .cs-logo-card { width: 220px; height: 112px; }
-      .cs-logo-card--seal { width: 164px; height: 164px; }
+      .cs-partner-seals__group { gap: 1.25rem; }
+      .cs-logo-card--seal { width: 112px; height: 112px; }
+    }
+    @media (min-width: 1280px) {
+      .cs-partner-seals__group { gap: 2rem; }
+      .cs-logo-card--seal { width: 140px; height: 140px; }
+    }
+    @media (min-width: 1536px) {
+      .cs-partner-seals__group { gap: 2.75rem; }
+      .cs-logo-card--seal { width: 156px; height: 156px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .cs-partner-seals {

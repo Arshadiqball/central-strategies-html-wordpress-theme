@@ -34,6 +34,7 @@
           array('file' => 'uscg-seal.png', 'alt' => 'United States Coast Guard', 'seal' => true),
           array('file' => 'epa-seal.jpeg',  'alt' => 'U.S. Environmental Protection Agency', 'seal' => true),
           array('file' => 'nga-seal.jpeg',  'alt' => 'National Geospatial-Intelligence Agency', 'seal' => true),
+          array('file' => 'dow-seal.png',  'alt' => 'U.S. Department of War', 'seal' => true),
       );
       ?>
       <div class="relative overflow-hidden flex items-center" style="padding-top:20px;padding-bottom:20px;">
